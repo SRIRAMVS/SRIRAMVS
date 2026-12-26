@@ -1,4 +1,4 @@
-# Hi, I'm Sriram Elumalai
+# Hi, I'm Sriram 
 
 I'm studying Computer Science and Engineering at Sathyabama Institute of Science and Technology, graduating in 2027. I'm looking for engineering internships and entry-level software roles where I can work with Python, Java and SQL.
 
