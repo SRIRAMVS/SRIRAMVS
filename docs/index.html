@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sriram Elumalai | Interactive projects</title>
+<meta name="description" content="Try three small software projects by Sriram Elumalai. Reconcile supplier dues, explore expenses and simulate a bank transfer.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f30;--teal:#096453;--line:#d2ddd7;--muted:#516861;--paper:#f6f7f2}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1030px,92%);margin:auto}
+header,footer,.row,nav,.pair{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:22px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+header strong{letter-spacing:-.04em;font-size:20px}
+a{color:var(--teal);text-underline-offset:4px;font-weight:600}
+header a{font-size:14px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(42px,6.3vw,74px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:36px 0 10px}
+p,footer{color:var(--muted)}
+nav{margin:32px 0 18px;gap:0;border-bottom:1px solid var(--line);justify-content:start}
+nav a{padding:12px 22px;color:var(--muted);border-bottom:3px solid transparent;text-decoration:none;text-align:center}
+nav a[aria-current]{border-color:var(--teal);color:var(--teal);background:#e2eee6}
+section{border:1px solid var(--line);background:white;border-radius:16px;padding:clamp(18px,3.5vw,40px)}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.22;letter-spacing:-.045em;margin:7px 0 10px}
+small,.tag{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+small{color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;margin:26px 0}
+.result{background:#103f38;border-radius:12px;color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.result p{color:#e2f2ec}
+.result strong{font-size:clamp(28px,4.1vw,43px);letter-spacing:-.04em;line-height:1.2}
+.result .tag{color:#a6efc1}
+.result.warn{background:#653917}
+.result.warn .tag{color:#ffdfa8}
+.row{padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+label{display:block;font-weight:600;font-size:15px}
+input,select,button{font:inherit;color:inherit;border:1px solid #91aaa1;background:white;border-radius:7px;padding:9px 12px;max-width:100%;min-width:0}
+input,select{width:100%;margin:5px 0 14px;font-size:16px}
+button{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px}
+button:hover{background:#eef7ef}
+button.primary{background:var(--teal);color:white}
+button.primary:hover{background:#124a3f}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+#total{width:110px;text-align:right;margin:0}
+.note{font-size:14px;border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note a{white-space:nowrap}
+#records{font-size:15px}
+.pair>*{flex:1;min-width:0}
+.result .row{border-color:#51736c;flex-wrap:wrap}
+.result .row b{font-size:21px}
+footer{font-size:14px}
+:focus-visible{outline:3px solid #cb8628;outline-offset:3px}
+@media(max-width:710px){
+.grid{grid-template-columns:1fr;gap:18px;margin:20px 0}
+header{gap:10px;padding:15px 0}
+header strong{font-size:17px}
+header .actions{gap:12px}
+nav{margin:22px 0 12px}
+nav a{font-size:14px;padding:12px 3px;flex:1}
+h1{margin-top:24px}
+.result{padding:20px}
+.pair{gap:10px}
+.row{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><strong>Sriram Elumalai</strong><div class="actions"><a href="https://github.com/SRIRAMVS">GitHub</a><a href="https://www.linkedin.com/in/sriram0411/">LinkedIn</a></div></header>
+<main>
+<h1>Three projects to try</h1>
+<p>Change a number or test a failure. These examples run in your browser with fictional data.</p>
+<nav aria-label="Project examples"><a href="#supplier">Supplier dues</a><a href="#expenses">Expenses</a><a href="#bank">Bank transfers</a></nav>
+<section id="supplier">
+<small>Python · Streamlit · Tesseract OCR</small>
+<h2>AI Supplier Payment Checker</h2>
+<p>How much has been outstanding for at least a year? Change the printed total to see when the app withholds an answer.</p>
+<div class="grid">
+<div>
+<div class="row"><b>31 March 2025</b><b>₹ in lakhs</b></div>
+<div class="row">Under 1 year<span>20.00</span></div>
+<div class="row">1 to 2 years<span>15.05</span></div>
+<div class="row">2 to 3 years<span>1.20</span></div>
+<div class="row">Over 3 years<span>0.25</span></div>
+<div class="row"><label for="total">Printed total</label><input id="total" value="36.50" inputmode="decimal" maxlength="10"></div>
+<div class="actions"><button id="mismatch">Try 36.51</button><button id="restore">Reset</button></div>
+</div>
+<div class="result" id="check" aria-live="polite"><div class="tag" id="status"></div><strong id="answer"></strong><p id="reason"></p></div>
+</div>
+<div class="note"><p>This example starts after extraction. The Python app runs OCR and offers an optional AI check.</p><a href="https://github.com/SRIRAMVS/supplier-payment-checker">Source &amp; tests</a></div>
+</section>
+<section id="expenses" hidden>
+<small>Python · pandas · Streamlit</small>
+<h2>Expense Analytics</h2>
+<p>Explore three months of spending. Try filtering March to food purchases.</p>
+<div class="grid">
+<div><div class="pair">
+<label>Month<select id="month"><option value="0">January</option><option value="1">February</option><option value="2" selected>March</option></select></label>
+<label>Category<select id="category"><option>All</option><option>Food</option><option>Travel</option><option>Housing</option><option>Bills</option></select></label></div>
+<div id="records"></div></div>
+<div class="result" aria-live="polite"><div class="tag" id="selection"></div><strong id="sum"></strong><p id="estimate"></p></div>
+</div>
+<div class="note"><p>This example uses the sample CSV. The full dashboard accepts new files and categorises merchants.</p><a href="https://github.com/SRIRAMVS/expense-analytics">Source &amp; tests</a></div>
+</section>
+<section id="bank" hidden>
+<small>Java 21 · JDBC · H2</small>
+<h2>Bank Account Manager</h2>
+<p>Send money from Anu to Raj, then try account 99. A failed transfer must leave both balances unchanged.</p>
+<div class="grid">
+<form id="transfer">
+<label>Recipient<select id="payee"><option value="2">Raj · Account 2</option><option value="99">Missing · Account 99</option></select></label>
+<label>Amount in rupees<input id="amount" value="250.50" inputmode="decimal" maxlength="10"></label>
+<div class="actions"><button type="submit" class="primary">Simulate transfer</button><button type="reset">Reset</button></div>
+</form>
+<div class="result" id="balances" aria-live="polite">
+<div class="tag">Account balances</div>
+<div class="row">Anu · 1<b id="anu"></b></div><div class="row">Raj · 2<b id="raj"></b></div>
+<p id="outcome"></p>
+</div>
+</div>
+<div class="note"><p>This simulation uses browser memory. The Java application tests transaction rollback with H2.</p><a href="https://github.com/SRIRAMVS/bank-account-manager">Source &amp; tests</a></div>
+</section>
+</main>
+<footer><span>B.E. Computer Science and Engineering · Sathyabama · 2027</span><a href="https://github.com/SRIRAMVS?tab=repositories">All repositories</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const rupees = n => '₹' + n.toLocaleString('en-IN',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(n)?0:2});
+function route(){
+  const key = ['supplier','expenses','bank'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'supplier';
+  document.querySelectorAll('section').forEach(s => s.hidden = s.id !== key);
+  document.querySelectorAll('nav a').forEach(a => {
+    if(a.hash === '#'+key) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('load',route);
+route();
+// Read decimal inputs in hundredths to keep comparisons exact.
+function hundredths(value){
+  if (!/^\d{1,8}(\.\d{1,2})?$/.test(value)) return null;
+  const [whole, fraction=''] = value.split('.');
+  return Number(whole)*100 + Number(fraction.padEnd(2,'0'));
+}
+function reconcile(){
+  const total = hundredths(byId('total').value);
+  const older = 1505+120+25, expected = 2000+older;
+  const valid = total === expected;
+  byId('check').classList.toggle('warn', !valid);
+  byId('status').textContent = valid ? 'Verified · 1 year or more' : 'Result withheld';
+  byId('answer').textContent = valid ? rupees(older*1000) : 'Review required';
+  byId('reason').textContent = valid ? 'All four rows add up to 36.50 lakhs. Excluding the first row leaves 16.50 lakhs. Each lakh equals ₹1,00,000.' :
+    total === null ? 'Enter a nonnegative total with up to two decimal places.' : 'The rows add up to 36.50 lakhs. The difference is '+rupees(Math.abs(total-expected)*1000)+'. Check the source before using the result.';
+}
+byId('total').oninput = reconcile;
+byId('restore').onclick = () => {byId('total').value='36.50';reconcile()};
+byId('mismatch').onclick = () => {byId('total').value='36.51';reconcile()};
+reconcile();
+const months = [
+  [['Rent','Housing',6500],['Metro','Travel',600],['Groceries','Food',2300]],
+  [['Rent','Housing',6500],['Bus','Travel',450],['Groceries','Food',2100],['Swiggy','Food',550]],
+  [['Rent','Housing',6500],['Metro','Travel',800],['Groceries','Food',2200],['Internet','Bills',500],['Cafe','Food',200]]
+];
+const sum = rows => rows.reduce((s,row)=>s+row[2],0);
+function expenses(){
+  const month=byId('month'), category=byId('category').value;
+  const rows = months[month.value].filter(r=>category==='All'||r[1]===category);
+  byId('records').innerHTML = rows.map(([name,,cost])=>'<div class="row">'+name+'<b>'+rupees(cost)+'</b></div>').join('') || 'No matching expenses.';
+  byId('selection').textContent = month.selectedOptions[0].text+' · '+(category==='All'?'All categories':category);
+  byId('sum').textContent = rupees(sum(rows));
+  byId('estimate').textContent = 'April estimate across all categories: '+rupees(sum(months.flat())/3)+'. It averages January, February and March, regardless of the filters.';
+}
+byId('month').onchange = byId('category').onchange = expenses;
+expenses();
+let anu,raj;
+function balances(message, failed=false){
+  byId('anu').textContent=rupees(anu/100);
+  byId('raj').textContent=rupees(raj/100);
+  byId('outcome').textContent=message;
+  byId('balances').classList.toggle('warn',failed);
+}
+function reset(){anu=100000;raj=0;balances('Anu has deposited ₹1,000. No transfers yet.')}
+byId('transfer').onreset=reset;
+byId('transfer').onsubmit = e=>{
+  e.preventDefault();
+  const amount=hundredths(byId('amount').value);
+  if(!amount) return balances('Enter a positive amount with up to two decimal places.',true);
+  if(amount>anu) return balances('Insufficient funds. Neither balance changed.',true);
+  if(byId('payee').value!=='2') return balances('Account 99 does not exist. Neither balance changed.',true);
+  anu-=amount; raj+=amount;
+  balances('Transferred '+rupees(amount/100)+' to Raj. The combined balance is still ₹1,000.');
+};
+reset();
+</script>
+</body>
+</html>
