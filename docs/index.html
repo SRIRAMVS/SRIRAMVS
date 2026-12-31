@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sriram Elumalai | Interactive projects</title>
-<meta name="description" content="Try three small software projects by Sriram Elumalai. Reconcile supplier dues, explore expenses and simulate a bank transfer.">
+<meta name="description" content="Try four software projects by Sriram Elumalai. Check payments, explore expenses, simulate a bank transfer and shop a demo store.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#182f30;--teal:#096453;--line:#d2ddd7;--muted:#516861;--paper:#f6f7f2}
@@ -64,14 +64,18 @@ h1{margin-top:24px}
 .pair{gap:10px}
 .row{font-size:14px}
 }
+.store-link{display:inline-block;margin:20px 0 0;background:var(--teal);color:white;padding:11px 19px;border-radius:8px;text-decoration:none}
+.store-link:hover{background:#124a3f}
+#store img{width:100%;height:auto;border-radius:12px;display:block;margin:24px 0}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header><strong>Sriram Elumalai</strong><div class="actions"><a href="https://github.com/SRIRAMVS">GitHub</a><a href="https://www.linkedin.com/in/sriram0411/">LinkedIn</a></div></header>
 <main>
-<h1>Three projects to try</h1>
-<p>Change a number or test a failure. These examples run in your browser with fictional data.</p>
-<nav aria-label="Project examples"><a href="#supplier">Supplier dues</a><a href="#expenses">Expenses</a><a href="#bank">Bank transfers</a></nav>
+<h1>Four projects to try</h1>
+<p>Explore each project in your browser using fictional data.</p>
+<nav aria-label="Project examples"><a href="#supplier">Supplier dues</a><a href="#expenses">Expenses</a><a href="#bank">Bank transfers</a><a href="#store">E-commerce</a></nav>
 <section id="supplier">
 <small>Python · Streamlit · Tesseract OCR</small>
 <h2>AI Supplier Payment Checker</h2>
@@ -121,13 +125,21 @@ h1{margin-top:24px}
 </div>
 <div class="note"><p>This simulation uses browser memory. The Java application tests transaction rollback with H2.</p><a href="https://github.com/SRIRAMVS/bank-account-manager">Source &amp; tests</a></div>
 </section>
+<section id="store" hidden>
+<small>HTML · CSS · JavaScript</small>
+<h2>Tempo Running – E-commerce Website</h2>
+<p>Try adding the same running shoe in two sizes. Each size gets its own quantity in the bag. Refresh the page to see which items are saved.</p>
+<a class="store-link" href="https://sriramvs.github.io/tempo-running/">Visit the storefront</a>
+<a href="https://sriramvs.github.io/tempo-running/"><img src="https://sriramvs.github.io/tempo-running/assets/hero.jpg" alt="Tempo Running storefront with a yellow running shoe" loading="lazy" width="2098" height="750"></a>
+<div class="note"><p>Checkout is simulated. No payment or personal information is required.</p><a href="https://github.com/SRIRAMVS/tempo-running">Source &amp; tests</a></div>
+</section>
 </main>
 <footer><span>B.E. Computer Science and Engineering · Sathyabama · 2027</span><a href="https://github.com/SRIRAMVS?tab=repositories">All repositories</a></footer>
 <script>
 const byId = id => document.getElementById(id);
 const rupees = n => '₹' + n.toLocaleString('en-IN',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(n)?0:2});
 function route(){
-  const key = ['supplier','expenses','bank'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'supplier';
+  const key = ['supplier','expenses','bank','store'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'supplier';
   document.querySelectorAll('section').forEach(s => s.hidden = s.id !== key);
   document.querySelectorAll('nav a').forEach(a => {
     if(a.hash === '#'+key) a.setAttribute('aria-current','page');
